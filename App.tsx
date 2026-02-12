@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { Layout } from './components/Layout';
 import { Dashboard } from './components/Dashboard';
@@ -6,7 +5,7 @@ import { Itinerary } from './components/Itinerary';
 import { ExpenseTracker } from './components/ExpenseTracker';
 import { Checklist } from './components/Checklist';
 import { Tab, Expense, ChecklistItem, DayPlan, ItineraryItem } from './types';
-import { INITIAL_CHECKLIST, FIXED_EXPENSES_DATA, VND_TO_INR_RATE, ITINERARY_DATA } from './constants';
+import { INITIAL_CHECKLIST, FIXED_EXPENSES_DATA, VND_TO_INR_RATE, ITINERARY_DATA, TOTAL_BUDGET_INR, TRIP_START_DATE, TRIP_END_DATE } from './constants';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<Tab>(Tab.HOME);
@@ -43,6 +42,16 @@ export default function App() {
     const saved = localStorage.getItem('vietnam_itinerary');
     return saved ? JSON.parse(saved) : ITINERARY_DATA;
   });
+
+  // Master Stats
+  const totalSpent = expenses.filter(e => e.isPaid).reduce((sum, e) => sum + e.inr, 0);
+  const budgetPercentage = Math.min(Math.round((totalSpent / TOTAL_BUDGET_INR) * 100), 100);
+
+  const now = new Date();
+  const isFutureTrip = now < TRIP_START_DATE;
+  const totalDays = Math.ceil((TRIP_END_DATE.getTime() - TRIP_START_DATE.getTime()) / (1000 * 60 * 60 * 24)) + 1;
+  const currentDay = isFutureTrip ? 0 : Math.ceil((now.getTime() - TRIP_START_DATE.getTime()) / (1000 * 60 * 60 * 24)) + 1;
+  const tripProgress = isFutureTrip ? 0 : Math.min(Math.round((currentDay / totalDays) * 100), 100);
 
   useEffect(() => {
     localStorage.setItem('vietnam_expenses', JSON.stringify(expenses));
@@ -104,7 +113,6 @@ export default function App() {
     setChecklist(checklist.filter(item => item.id !== id));
   };
 
-  // Itinerary Management
   const addItineraryItem = (dayNumber: number, item: Omit<ItineraryItem, 'id'>) => {
     const newItem = { ...item, id: crypto.randomUUID() };
     setItinerary(prev => prev.map(day => 
@@ -133,7 +141,14 @@ export default function App() {
   const renderContent = () => {
     switch (activeTab) {
       case Tab.HOME:
-        return <Dashboard expenses={expenses} />;
+        return (
+          <Dashboard 
+            expenses={expenses} 
+            checklist={checklist} 
+            budgetPercentage={budgetPercentage}
+            tripProgress={tripProgress}
+          />
+        );
       case Tab.ITINERARY:
         return (
           <Itinerary 
@@ -163,12 +178,22 @@ export default function App() {
           />
         );
       default:
-        return <Dashboard expenses={expenses} />;
+        return (
+          <Dashboard 
+            expenses={expenses} 
+            checklist={checklist} 
+            budgetPercentage={budgetPercentage}
+            tripProgress={tripProgress}
+          />
+        );
     }
   };
 
   return (
-    <Layout activeTab={activeTab} setActiveTab={setActiveTab}>
+    <Layout 
+      activeTab={activeTab} 
+      setActiveTab={setActiveTab}
+    >
       {renderContent()}
     </Layout>
   );

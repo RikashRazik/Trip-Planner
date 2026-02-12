@@ -1,6 +1,6 @@
 {
-  "name": "Vietnam 2026: The Love Journal",
-  "description": "A luxury minimalist travel companion for a honeymoon in Vietnam, featuring expense tracking, itinerary management, and real-time translation.",
+  "name": "TRIP IT",
+  "description": "A luxury curated travel companion for a honeymoon in Vietnam, featuring expense tracking, itinerary management, and real-time translation.",
   "requestFramePermissions": [
     "camera"
   ]

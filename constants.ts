@@ -17,7 +17,7 @@ export const PERSONAL_SPENDING_TARGET = 33500;
 
 export const FIXED_EXPENSES_DATA = [
   { 
-    name: 'Zahra Tours: Luxury Vietnam Package', 
+    name: 'Alkawn Tours: Luxury Vietnam Package', 
     inr: 59980, 
     type: 'trip',
     details: [
@@ -135,12 +135,48 @@ export const ITINERARY_DATA: DayPlan[] = [
     date: 'Aug 1',
     city: 'Arrival: Da Nang',
     items: [
-      { id: 'i1-1', time: '11:50 AM', activity: 'Touchdown & Driver Meet', description: 'Meet Zahra Tours driver at Arrivals. Pickup 4G SIM.', location: 'Danang Airport' },
-      { id: 'i1-2', time: '1:30 PM', activity: 'Fivitel Check-in', description: 'Unpack & refresh. Quick local bite nearby.', location: 'Fivitel Danang Hotel' },
-      { id: 'i1-3', time: '3:00 PM', activity: 'Marble Mountains', description: 'limestone caves and panoramic coastal views.', location: 'Marble Mountains' },
-      { id: 'i1-4', time: '5:00 PM', activity: 'Hoi An Old Town', description: 'Saturday Lantern Festival & Japanese Bridge stroll.', location: 'Hoi An Ancient Town' },
-      { id: 'i1-5', time: '7:00 PM', activity: 'Welcome Dinner', description: 'Local specialties: Cao Lau & White Rose (Included).', location: 'Local Restaurant' },
-      { id: 'i1-6', time: '9:00 PM', activity: 'Return to Hotel', description: 'Rest for Ba Na Hills adventure tomorrow.', location: 'Fivitel Danang' },
+      { 
+        id: 'i1-1', 
+        time: '10:50 AM', 
+        activity: '🛬 Touchdown & Meet', 
+        description: 'Meet Alkawn driver with name card. Pickup 2 SIM Cards (Self Pay). (Transfer Included)', 
+        location: 'Danang Airport (DAD)' 
+      },
+      { 
+        id: 'i1-2', 
+        time: '12:30 PM', 
+        activity: '🏨 Fivitel Check-in', 
+        description: 'River View Room with balcony. Lunch at Nan n Kabab or Grab Food (Self Pay). (Stay Included)', 
+        location: 'Fivitel Danang Hotel' 
+      },
+      { 
+        id: 'i1-3', 
+        time: '03:30 PM', 
+        activity: '🛕 Marble Mountains', 
+        description: 'Explore limestone caves, pagodas & Non Nuoc Stone Village. (Entry & Transfer Included)', 
+        location: 'Marble Mountains' 
+      },
+      { 
+        id: 'i1-4', 
+        time: '06:00 PM', 
+        activity: '🏮 Hoi An Ancient Town', 
+        description: 'Walk Japanese Bridge, take a boat on Thu Bon River & release lanterns. (Entry & Transfer Included)', 
+        location: 'Hoi An' 
+      },
+      { 
+        id: 'i1-5', 
+        time: '08:00 PM', 
+        activity: '🍽️ Welcome Dinner', 
+        description: 'Halal-friendly seafood or vegetarian specialties. (Dinner Included)', 
+        location: 'Hoi An Local Restaurant' 
+      },
+      { 
+        id: 'i1-6', 
+        time: '09:30 PM', 
+        activity: '🚗 Return to Hotel', 
+        description: 'Transfer back to hotel for rest. (Transfer Included)', 
+        location: 'Fivitel Danang' 
+      },
     ]
   },
   {
@@ -148,10 +184,69 @@ export const ITINERARY_DATA: DayPlan[] = [
     date: 'Aug 2',
     city: 'Vibe: Ba Na Hills',
     items: [
-      { id: 'i2-1', time: '9:30 AM', activity: 'Ba Na Hills Journey', description: 'World-record cable car & French Village.', location: 'Sun World' },
-      { id: 'i2-2', time: '11:00 AM', activity: 'Golden Bridge', description: 'The famous "Giant Hands" walk.', location: 'Golden Bridge' },
-      { id: 'i2-3', time: '8:00 PM', activity: 'Brilliant Rooftop', description: 'Skyline coffee and sunset photos.', location: 'Brilliant Hotel' },
-      { id: 'i2-4', time: '9:00 PM', activity: 'Dragon Bridge Show', description: 'Fire and water performance on the river.', location: 'Dragon Bridge' },
+      { 
+        id: 'i2-1', 
+        time: '07:30 AM', 
+        activity: '☕ Breakfast Buffet', 
+        description: 'Enjoy a lavish spread at Fivitel to power up for the mountains. (Breakfast Included)', 
+        location: 'Fivitel Hotel' 
+      },
+      { 
+        id: 'i2-2', 
+        time: '08:30 AM', 
+        activity: '🚌 Mountain Pickup', 
+        description: 'Driver arrives for the journey to the cable car station. (Transfer Included)', 
+        location: 'Hotel Lobby' 
+      },
+      { 
+        id: 'i2-3', 
+        time: '09:30 AM', 
+        activity: '🚡 Record Cable Car', 
+        description: 'Soar over the jungle on one of the world\'s longest cable car systems. (Ticket Included)', 
+        location: 'Cable Car Station' 
+      },
+      { 
+        id: 'i2-4', 
+        time: '10:30 AM', 
+        activity: '📸 The Golden Bridge', 
+        description: 'Walk on the icon held by giant stone hands. Use Funicular for gardens. (Entry Included)', 
+        location: 'Golden Bridge' 
+      },
+      { 
+        id: 'i2-5', 
+        time: '12:30 PM', 
+        activity: '🍽️ Buffet Lunch', 
+        description: 'International Buffet at Mercure Danang. Focus on Seafood & Salad sections. (Lunch Included)', 
+        location: 'French Village' 
+      },
+      { 
+        id: 'i2-6', 
+        time: '02:00 PM', 
+        activity: '🏰 French Village & Park', 
+        description: 'European-style castles, Cathedral, and free time for indoor games & 4D movies. (Entry Included)', 
+        location: 'Fantasy Park' 
+      },
+      { 
+        id: 'i2-7', 
+        time: '04:00 PM', 
+        activity: '🚠 Descent & Return', 
+        description: 'Take the cable car down and drive back to the city. (Transfer Included)', 
+        location: 'Sun World Base' 
+      },
+      { 
+        id: 'i2-8', 
+        time: '05:00 PM', 
+        activity: '💆‍♂️ Relax & Refresh', 
+        description: 'Shower, nap, and use hotel foot massage chairs to recover. (Stay Included)', 
+        location: 'Fivitel Hotel' 
+      },
+      { 
+        id: 'i2-9', 
+        time: '08:00 PM', 
+        activity: '☕ Skyline Coffee', 
+        description: 'Romantic views & Dragon Bridge Fire Show (9 PM) from 17th floor. (Transfer & Drinks: Self Pay)', 
+        location: 'Brilliant Hotel Rooftop' 
+      },
     ]
   },
   {
@@ -159,30 +254,167 @@ export const ITINERARY_DATA: DayPlan[] = [
     date: 'Aug 3',
     city: 'Hanoi: Old Quarter',
     items: [
-      { id: 'i3-1', time: '7:30 AM', activity: 'Flight to Hanoi', description: 'Transfer to the historic capital.', location: 'Da Nang Airport' },
-      { id: 'i3-2', time: '11:00 AM', activity: 'Train Street Cafe', description: 'Iced coffee right next to active tracks.', location: 'Hanoi Train Street' },
-      { id: 'i3-3', time: '1:00 PM', activity: 'Bonne Nuit Check-in', description: 'Settling into our Old Quarter home.', location: 'Bonne Nuit Hotel' },
-      { id: 'i3-4', time: '3:00 PM', activity: 'Discovery Walk', description: 'Hoan Kiem Lake & French Quarter charm.', location: 'Old Quarter' },
+      { 
+        id: 'i3-1', 
+        time: '05:00 AM', 
+        activity: '⏰ Checkout & Box', 
+        description: 'Hand over keys and collect your Packed Breakfast Box. (Stay & Breakfast Included)', 
+        location: 'Fivitel Da Nang' 
+      },
+      { 
+        id: 'i3-2', 
+        time: '07:30 AM', 
+        activity: '✈️ Flight to Hanoi', 
+        description: 'Short 1h 20m flight. Arrive in Hanoi (HAN) at 09:00 AM. (Flight: Self Pay)', 
+        location: 'Danang Airport (DAD)' 
+      },
+      { 
+        id: 'i3-3', 
+        time: '10:00 AM', 
+        activity: '👋 Welcome to Hanoi', 
+        description: 'Meet Alkawn driver and drop bags at Bonne Nuit. Check-in starts at 2 PM. (Transfer Included)', 
+        location: 'Bonne Nuit Hotel' 
+      },
+      { 
+        id: 'i3-4', 
+        time: '11:00 AM', 
+        activity: '🚂 Train Street', 
+        description: 'Visit the famous narrow street. Coffee/drink purchase required to sit. (Drinks: Self Pay)', 
+        location: 'Hanoi Train Street' 
+      },
+      { 
+        id: 'i3-5', 
+        time: '12:30 PM', 
+        activity: '🍽️ Lunch Break', 
+        description: 'Try "Batavia Restaurant" (Halal Indonesian) or "Little India" nearby. (Lunch: Self Pay)', 
+        location: 'Old Quarter' 
+      },
+      { 
+        id: 'i3-6', 
+        time: '02:00 PM', 
+        activity: '🏨 Hotel Check-in', 
+        description: 'Settle into your Deluxe Window Room and freshen up. (Stay Included)', 
+        location: 'Bonne Nuit Hotel' 
+      },
+      { 
+        id: 'i3-7', 
+        time: '03:30 PM', 
+        activity: '🏛️ City Discovery', 
+        description: 'Guide visit to Temple of Literature and Tran Quoc Pagoda. (Entry & Transfer Included)', 
+        location: 'Hanoi City' 
+      },
+      { 
+        id: 'i3-8', 
+        time: '07:00 PM', 
+        activity: '🚶 Lake Walk & Market', 
+        description: 'Stroll Hoan Kiem Lake, see Huc Bridge, and shop the Night Market. (Dinner: Self Pay)', 
+        location: 'Hoan Kiem Lake' 
+      },
     ]
   },
   {
     dayNumber: 4,
     date: 'Aug 4',
-    city: 'Halong Bay Cruise',
+    city: "The Dragon's Pearl",
     items: [
-      { id: 'i4-1', time: '12:00 PM', activity: 'Boarding & Welcome', description: 'Lunch on deck as we sail into the bay.', location: 'Halong Bay' },
-      { id: 'i4-2', time: '2:30 PM', activity: 'Hidden Wonders', description: 'Exploring Sung Sot "Surprise" Caves.', location: 'Sung Sot Cave' },
-      { id: 'i4-3', time: '6:30 PM', activity: 'Sunset Party', description: 'Cocktails and gala dinner on the water.', location: 'Cruise Deck' },
+      { 
+        id: 'i4-1', 
+        time: '08:00 AM', 
+        activity: '🚌 Pickup & Drive', 
+        description: 'Shuttle Limousine picks you up. Scenic 2.5-hour drive to the harbor. (Transfer Included)', 
+        location: 'Bonne Nuit Hotel' 
+      },
+      { 
+        id: 'i4-2', 
+        time: '12:00 PM', 
+        activity: '🚢 Welcome Onboard', 
+        description: 'Board boat at Tuan Chau Harbor. Enjoy a welcome drink & safety briefing. (Cruise Included)', 
+        location: 'Tuan Chau Harbor' 
+      },
+      { 
+        id: 'i4-3', 
+        time: '12:30 PM', 
+        activity: '🍽️ Lunch on Deck', 
+        description: 'Sailing lunch. Request: "No Pork / Seafood & Veg Only" immediately. (Lunch Included)', 
+        location: 'Halong Bay' 
+      },
+      { 
+        id: 'i4-4', 
+        time: '02:00 PM', 
+        activity: '🕳️ Surprise Cave', 
+        description: 'Explore Sung Sot Cave. Wear comfortable shoes for the limestone hike. (Entry Included)', 
+        location: 'Sung Sot Cave' 
+      },
+      { 
+        id: 'i4-5', 
+        time: '04:00 PM', 
+        activity: '🏝️ Titop Island', 
+        description: 'Beach swim or hike 400 steps for a panoramic 360° bay view. (Entry Included)', 
+        location: 'Titop Island' 
+      },
+      { 
+        id: 'i4-6', 
+        time: '05:30 PM', 
+        activity: '🍷 Sunset Soirée', 
+        description: 'Tea, wine, and fruits on the sundeck as the sun dips below the bay. (Party Included)', 
+        location: 'Cruise Deck' 
+      },
+      { 
+        id: 'i4-7', 
+        time: '08:30 PM', 
+        activity: '🚌 Hanoi Return', 
+        description: 'Bus drops you back at the hotel. Grab a quick Banh Mi for dinner. (Transfer Included)', 
+        location: 'Bonne Nuit Hotel' 
+      },
     ]
   },
   {
     dayNumber: 5,
     date: 'Aug 5',
-    city: 'Homebound',
+    city: 'Farewell Vietnam',
     items: [
-      { id: 'i5-1', time: '9:00 AM', activity: 'Final Shopping', description: 'Silk, coffee beans & gift hunting.', location: 'Hanoi Markets' },
-      { id: 'i5-2', time: '2:00 PM', activity: 'Airport Transfer', description: 'Farewell Vietnam.', location: 'Hanoi Airport' },
-      { id: 'i5-3', time: '11:45 PM', activity: 'Departure', description: 'Hanoi -> Kochi. End of Journey.', location: 'Terminal 2' },
+      { 
+        id: 'i5-1', 
+        time: '09:00 AM', 
+        activity: '🥐 Lazy Morning', 
+        description: 'Relaxed breakfast at Bonne Nuit Hotel before final exploration. (Breakfast Included)', 
+        location: 'Bonne Nuit Hotel' 
+      },
+      { 
+        id: 'i5-2', 
+        time: '10:00 AM', 
+        activity: '🛍️ Final Souvenirs', 
+        description: 'Old Quarter shopping: Trung Nguyen coffee, Silk scarves, and Cathedral photo op. (Self Pay)', 
+        location: 'Hanoi Old Quarter' 
+      },
+      { 
+        id: 'i5-3', 
+        time: '11:00 AM', 
+        activity: '☕ Egg Coffee Break', 
+        description: 'Must-try legendary Egg Coffee at "Cafe Giang" for a final Hanoi taste. (Self Pay)', 
+        location: 'Cafe Giang' 
+      },
+      { 
+        id: 'i5-4', 
+        time: '12:00 PM', 
+        activity: '🏨 Checkout', 
+        description: 'Pack bags, check the safe/under beds, and hand over keys. (Stay Included)', 
+        location: 'Bonne Nuit Hotel' 
+      },
+      { 
+        id: 'i5-5', 
+        time: '07:45 PM', 
+        activity: '🚗 Airport Transfer', 
+        description: 'Private car picks you up for HAN Airport (4h before departure). (Transfer Included)', 
+        location: 'Noi Bai Airport (HAN)' 
+      },
+      { 
+        id: 'i5-6', 
+        time: '11:45 PM', 
+        activity: '✈️ Homebound', 
+        description: 'Board your flight back to Kochi. Safe travels and end of journey! (Flight: Self Pay)', 
+        location: 'Terminal 2' 
+      },
     ]
   }
 ];
@@ -192,7 +424,7 @@ export const INITIAL_CHECKLIST: ChecklistItem[] = [
   { id: 'd2', text: 'Vietnam E-Visa (2 Printed Copies)', completed: false, category: 'Documents' },
   { id: 'd3', text: 'Flight Tickets (COK-DAD-HAN-COK)', completed: false, category: 'Documents' },
   { id: 'd4', text: 'Hotel Confirmation Vouchers', completed: false, category: 'Documents' },
-  { id: 'd5', text: 'Zahra Tours Confirmation & Itinerary', completed: false, category: 'Documents' },
+  { id: 'd5', text: 'Alkawn Tours Confirmation & Itinerary', completed: false, category: 'Documents' },
   { id: 'd6', text: 'Passport Size Photos (4 copies)', completed: false, category: 'Documents' },
   { id: 'd7', text: 'Travel Insurance Policy', completed: false, category: 'Documents' },
   { id: 'd8', text: 'Marriage Certificate Copy (Honeymoon Perks)', completed: false, category: 'Documents' },

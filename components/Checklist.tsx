@@ -1,6 +1,6 @@
 
-import React, { useState } from 'react';
 import { CheckCircle2, Circle, FileText, Pill, Bath, Shirt, Backpack, Plus, Trash2, Edit2, X } from 'lucide-react';
+import React, { useState } from 'react';
 import { ChecklistItem } from '../types';
 
 interface ChecklistProps {
@@ -31,7 +31,6 @@ export const Checklist: React.FC<ChecklistProps> = ({ items, onToggle, onAddItem
   const filteredItems = items.filter(item => item.category === activeCategory);
   const categoryTotal = filteredItems.length;
   const categoryDone = filteredItems.filter(i => i.completed).length;
-  const categoryProgress = categoryTotal > 0 ? Math.round((categoryDone / categoryTotal) * 100) : 0;
 
   const handleAdd = (e: React.FormEvent) => {
     e.preventDefault();
@@ -56,27 +55,28 @@ export const Checklist: React.FC<ChecklistProps> = ({ items, onToggle, onAddItem
 
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-24">
-      {/* Header Summary Card */}
-      <div className="bg-white p-6 rounded-3xl shadow-sm border border-yellow-100 mx-1">
-        <h2 className="font-serif text-2xl font-bold text-stone-800 mb-2">Packing List</h2>
-        <p className="text-stone-400 text-[10px] font-bold mb-6 uppercase tracking-[0.2em] italic">Vietnam Honeymoon 2026</p>
-        
-        <div className="space-y-4">
-          <div className="flex justify-between items-end text-[10px] font-bold uppercase tracking-widest text-stone-500">
-            <span>Overall Readiness</span>
-            <span className="text-yellow-700">{progress}%</span>
+      {/* Minimal Header & Progress Indicator */}
+      <div className="px-2 pt-2">
+        <div className="flex items-end justify-between mb-3">
+          <div>
+            <h2 className="font-serif text-2xl font-black text-rose-950 leading-tight">Archive</h2>
+            <p className="text-stone-400 text-[8px] font-black uppercase tracking-[0.3em] mt-0.5">Pre-Departure Inventory</p>
           </div>
-          <div className="h-1.5 bg-stone-50 rounded-full border border-stone-100 overflow-hidden">
-            <div 
-              className="h-full bg-yellow-600 transition-all duration-1000 ease-out"
-              style={{ width: `${progress}%` }}
-            />
+          <div className="text-right">
+            <span className="text-xl font-serif font-black text-rose-500">{progress}%</span>
+            <p className="text-[7px] font-black text-stone-300 uppercase tracking-widest leading-none">Complete</p>
           </div>
+        </div>
+        <div className="h-[2px] w-full bg-rose-50 rounded-full overflow-hidden">
+          <div 
+            className="h-full bg-gradient-to-r from-rose-300 to-rose-500 transition-all duration-1000 ease-out"
+            style={{ width: `${progress}%` }}
+          />
         </div>
       </div>
 
-      {/* Tab Navigation (Icon Only) */}
-      <div className="bg-white p-1.5 rounded-2xl shadow-sm border border-stone-100 mx-1 flex justify-between items-center">
+      {/* Tab Navigation - Minimalist */}
+      <div className="flex justify-between items-center bg-white/50 backdrop-blur-sm p-1 rounded-2xl border border-rose-50/50 mx-1">
         {CATEGORIES.map((cat) => {
           const isActive = activeCategory === cat.name;
           const catItems = items.filter(i => i.category === cat.name);
@@ -89,15 +89,15 @@ export const Checklist: React.FC<ChecklistProps> = ({ items, onToggle, onAddItem
                 setActiveCategory(cat.name);
                 setNewItemText('');
               }}
-              className={`flex-1 flex flex-col items-center justify-center p-3 rounded-xl transition-all relative ${
+              className={`flex-1 flex flex-col items-center justify-center py-3 rounded-xl transition-all relative ${
                 isActive 
-                  ? 'bg-stone-900 text-white shadow-md scale-105' 
-                  : 'text-stone-400 hover:text-stone-600 hover:bg-stone-50'
+                  ? 'bg-white text-rose-500 shadow-sm border border-rose-100' 
+                  : 'text-stone-300 hover:text-rose-300'
               }`}
             >
               {cat.icon}
               {isCatComplete && !isActive && (
-                <div className="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-green-500 rounded-full" />
+                <div className="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-emerald-400 rounded-full shadow-sm" />
               )}
             </button>
           );
@@ -105,73 +105,55 @@ export const Checklist: React.FC<ChecklistProps> = ({ items, onToggle, onAddItem
       </div>
 
       {/* Active Tab Content */}
-      <div className="space-y-4 px-1 animate-in fade-in slide-in-from-right-4 duration-300" key={activeCategory}>
-        <div className="flex items-center justify-between px-2 pb-1">
-          <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-stone-500">
+      <div className="space-y-5 px-1 animate-in fade-in duration-300" key={activeCategory}>
+        <div className="flex items-center justify-between px-2">
+          <h3 className="text-[9px] font-black uppercase tracking-[0.3em] text-rose-300">
             {activeCategory}
           </h3>
-          <span className="text-[10px] font-black text-yellow-700 bg-yellow-50 px-2 py-0.5 rounded-full border border-yellow-100">
-            {categoryDone}/{categoryTotal} Packed
+          <span className="text-[8px] font-black text-stone-400 uppercase tracking-widest">
+            {categoryDone} of {categoryTotal}
           </span>
-        </div>
-
-        {/* Category Progress Line */}
-        <div className="h-0.5 w-full bg-stone-100 rounded-full overflow-hidden mx-1">
-          <div 
-            className="h-full bg-yellow-500 transition-all duration-500"
-            style={{ width: `${categoryProgress}%` }}
-          />
         </div>
 
         <div className="space-y-2.5">
           {filteredItems.map((item) => (
             <div 
               key={item.id} 
-              className={`group flex items-center gap-2 transition-all duration-300 ${
-                item.completed ? 'opacity-60' : 'opacity-100'
+              className={`group flex items-center transition-all duration-500 ${
+                item.completed ? 'opacity-50' : 'opacity-100'
               }`}
             >
               <div 
-                className={`flex-1 flex items-center justify-between p-4 rounded-2xl transition-all duration-300 ${
+                className={`flex-1 flex items-center justify-between px-5 py-4 rounded-[24px] transition-all duration-300 ${
                   item.completed 
-                    ? 'bg-stone-50/50 border border-transparent' 
-                    : 'bg-white border border-stone-100 shadow-sm'
+                    ? 'bg-stone-50/50 border border-stone-100/50' 
+                    : 'bg-white border border-rose-50 shadow-sm'
                 }`}
               >
                 <div 
                   className="flex items-center gap-4 cursor-pointer flex-1"
                   onClick={() => onToggle(item.id)}
                 >
-                  <div className={`transition-all duration-300 shrink-0 ${item.completed ? 'text-green-500' : 'text-stone-300 group-hover:text-yellow-500'}`}>
-                    {item.completed ? <CheckCircle2 size={22} fill="currentColor" stroke="white" /> : <Circle size={22} />}
+                  <div className={`transition-all duration-500 shrink-0 ${item.completed ? 'text-emerald-500' : 'text-rose-200'}`}>
+                    {item.completed ? <CheckCircle2 size={20} fill="currentColor" stroke="white" /> : <Circle size={20} />}
                   </div>
-                  <span className={`text-[13px] font-semibold text-stone-800 leading-tight ${item.completed ? 'line-through text-stone-400' : ''}`}>
+                  <span className={`text-[13px] font-bold text-rose-950 leading-tight ${item.completed ? 'line-through text-stone-300' : ''}`}>
                     {item.text}
                   </span>
                 </div>
 
-                {/* Integrated Action Group */}
                 <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity ml-2 shrink-0">
-                  <button 
-                    onClick={() => handleOpenEdit(item)} 
-                    className="p-2 text-stone-300 hover:text-yellow-600 transition-colors rounded-lg active:scale-90"
-                    title="Edit Item"
-                  >
-                    <Edit2 size={14} />
+                  <button onClick={() => handleOpenEdit(item)} className="p-2 text-stone-300 hover:text-rose-500">
+                    <Edit2 size={12} />
                   </button>
-                  <button 
-                    onClick={() => onRemoveItem(item.id)}
-                    className="p-2 text-stone-300 hover:text-red-400 transition-colors rounded-lg active:scale-90"
-                    title="Remove Item"
-                  >
-                    <Trash2 size={14} />
+                  <button onClick={() => onRemoveItem(item.id)} className="p-2 text-stone-300 hover:text-rose-600">
+                    <Trash2 size={12} />
                   </button>
                 </div>
               </div>
             </div>
           ))}
 
-          {/* Add Item Form */}
           <form onSubmit={handleAdd} className="mt-6 flex items-center gap-2 px-1">
             <div className="flex-1 relative">
               <input 
@@ -179,13 +161,13 @@ export const Checklist: React.FC<ChecklistProps> = ({ items, onToggle, onAddItem
                 value={newItemText}
                 onChange={(e) => setNewItemText(e.target.value)}
                 placeholder={`Add to ${activeCategory}...`}
-                className="w-full bg-stone-100/50 border-stone-200 border rounded-2xl py-3 px-4 text-xs font-semibold focus:ring-2 focus:ring-yellow-400 focus:bg-white outline-none transition-all pr-10"
+                className="w-full bg-white border border-rose-100/50 rounded-2xl py-3.5 px-5 text-xs font-bold text-rose-950 focus:border-rose-300 outline-none transition-all pr-12 shadow-sm"
               />
               <button 
                 type="submit"
                 disabled={!newItemText.trim()}
-                className={`absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-lg transition-all ${
-                  newItemText.trim() ? 'bg-stone-900 text-white shadow-sm' : 'bg-stone-200 text-stone-400'
+                className={`absolute right-1.5 top-1/2 -translate-y-1/2 p-2 rounded-xl transition-all ${
+                  newItemText.trim() ? 'bg-rose-500 text-white shadow-md shadow-rose-100' : 'bg-stone-100 text-stone-300'
                 }`}
               >
                 <Plus size={16} />
@@ -195,44 +177,34 @@ export const Checklist: React.FC<ChecklistProps> = ({ items, onToggle, onAddItem
         </div>
       </div>
 
-      {/* Edit Modal */}
-      {editingItem && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center px-6 bg-stone-900/40 backdrop-blur-sm">
-          <div className="w-full max-w-sm bg-white p-6 rounded-3xl shadow-2xl border border-yellow-100 space-y-5 animate-in zoom-in-95 duration-200">
-            <div className="flex justify-between items-center">
-              <h3 className="font-serif font-bold text-stone-800 text-xl">Edit Item</h3>
-              <button onClick={() => setEditingItem(null)} className="text-stone-300 p-1"><X size={24} /></button>
-            </div>
-            
-            <form onSubmit={handleSaveEdit} className="space-y-4">
-              <div className="space-y-1">
-                <label className="text-[9px] font-black text-stone-400 uppercase tracking-widest">Item Name</label>
-                <input 
-                  autoFocus
-                  type="text" 
-                  value={editValue}
-                  onChange={(e) => setEditValue(e.target.value)}
-                  className="w-full bg-stone-50 border border-stone-100 rounded-xl px-4 py-3 text-sm font-bold outline-none focus:ring-1 focus:ring-yellow-400"
-                  required
-                />
-              </div>
-
-              <button type="submit" className="w-full bg-stone-800 text-white font-black py-4 rounded-2xl text-[11px] uppercase tracking-widest shadow-xl shadow-stone-100 transition-transform active:scale-95">
-                Save Changes
-              </button>
-            </form>
+      {/* Completion Notification */}
+      {progress === 100 && (
+        <div className="pt-4 text-center animate-in zoom-in duration-500">
+          <div className="inline-flex items-center gap-2 px-6 py-3 bg-emerald-50 text-emerald-600 rounded-full border border-emerald-100">
+             <CheckCircle2 size={16} />
+             <span className="text-[10px] font-black uppercase tracking-widest">Collection Complete</span>
           </div>
         </div>
       )}
 
-      {/* Completion Celebration */}
-      {progress === 100 && (
-        <div className="bg-gradient-to-br from-green-50 to-white text-green-700 p-8 rounded-[40px] text-center border border-green-100 animate-in zoom-in duration-500 shadow-xl shadow-green-100/20 mt-4 mx-2">
-          <div className="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
-             <CheckCircle2 size={32} />
+      {/* Edit Modal */}
+      {editingItem && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center px-6 bg-rose-950/20 backdrop-blur-sm">
+          <div className="w-full max-w-sm bg-white p-8 rounded-[40px] shadow-2xl border border-rose-50 space-y-6">
+            <div className="flex justify-between items-center">
+              <h4 className="text-[11px] font-black text-rose-300 uppercase tracking-[0.4em]">Edit Entry</h4>
+              <button onClick={() => setEditingItem(null)} className="p-2 text-rose-200"><X size={24} /></button>
+            </div>
+            <form onSubmit={handleSaveEdit} className="space-y-6">
+              <input 
+                type="text" 
+                value={editValue} 
+                onChange={(e) => setEditValue(e.target.value)}
+                className="w-full bg-[#fffafb] border border-rose-50 rounded-2xl px-6 py-4 text-sm font-bold text-rose-900 outline-none focus:ring-1 focus:ring-rose-400"
+              />
+              <button type="submit" className="w-full bg-rose-500 text-white text-[11px] font-black uppercase tracking-widest py-5 rounded-[22px] shadow-xl shadow-rose-100">Update Archive</button>
+            </form>
           </div>
-          <p className="font-serif text-2xl font-bold mb-1">Adventure Ready!</p>
-          <p className="text-[10px] font-black uppercase tracking-[0.2em] opacity-70">Everything is packed for Vietnam.</p>
         </div>
       )}
     </div>
